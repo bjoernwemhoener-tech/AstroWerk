@@ -70,7 +70,7 @@ fn read_fits(mut input: impl Read) -> Result<Raster> {
     'header: for i in 0.. {
         ensure!(i < 2800, "FITS-Header zu lang");
         input.read_exact(&mut block)?;
-        for card in block.chunks_exact(80) {
+        for card in block.as_chunks::<80>().0 {
             ensure!(card.is_ascii(), "Ungültiger FITS-Header");
             let s = std::str::from_utf8(card)?;
             let key = s[..8].trim();
