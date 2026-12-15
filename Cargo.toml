@@ -1,0 +1,22 @@
+[package]
+name = "astrowerk"
+version = "0.4.0-alpha.1"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/bjoernwemhoener-tech/AstroWerk"
+description = "Desktop editor for astronomical still images"
+publish = false
+
+[dependencies]
+anyhow = "1"
+eframe = { version = "0.31.1", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff"] }
+rayon = "1"
+rfd = "0.15"
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+directories = "5"
+tempfile = "3"
+
+[profile.release]
+strip = true
