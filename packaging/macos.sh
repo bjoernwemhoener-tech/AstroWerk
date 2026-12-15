@@ -16,7 +16,11 @@ if [[ ${1:-} == --native ]]; then
 else
     cargo build --release --locked --target aarch64-apple-darwin --target x86_64-apple-darwin
     lipo -create target/{aarch64,x86_64}-apple-darwin/release/astrowerk -output "$bin"
-    lipo "$bin" -verify_arch arm64 x86_64
+    archs=$(lipo -archs "$bin")
+    if [[ " $archs " != *" arm64 "* || " $archs " != *" x86_64 "* ]]; then
+        echo "Missing architecture in Universal build ($archs)" >&2
+        exit 1
+    fi
 fi
 python3 packaging/notices.py "$(rustc -vV | awk '/^host:/ {print $2}')"
 cp assets/AstroWerk.icns LICENSE dist/THIRD-PARTY.txt "$app/Contents/Resources/"
